@@ -1,0 +1,76 @@
+<html>
+    <head>
+        <title>VS code</title>
+        <link rel = "stylesheet" href = "style.css">
+        <link href="https://fonts.googleapis.com/css2?family=Segoe+UI&display=swap" rel="stylesheet">
+    </head>
+    <body style = "margin : 0px">
+        <div class="nav-bar">
+            <div id = "nav-links">
+                <img src = "./vslogo.png" width = "200px" margin-left="30px"/>
+                <span >Docs</span>
+                <span >Updates</span>
+                <span >Blogs</span>
+                <span >API</span>
+                <span >Extensions</span>
+                <span >MCP</span>
+            </div>
+            <div id = "search-bar">
+                <input type = "search" placeholder="Search Docs"/>
+                <button id = "download-btn"> Download</button>
+            </div>
+        
+        </div>
+        <div id = "text-area">
+            <h1> The open Source</h1>
+            <h1>AI Code editor</h1>
+        </div>
+        <div id="download2-btn">
+            <button>
+                <img src ="./windows.png"  width="25px"/>     
+                Download for Windows
+            </button>
+        </div>
+        <div class="cursor-glow"></div>
+        <canvas id="particles"></canvas>
+
+        <script>
+        const canvas = document.getElementById("particles");
+        const ctx = canvas.getContext("2d");
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let particles = [];
+
+        for(let i=0;i<50;i++){
+            particles.push({
+                x: Math.random()*canvas.width,
+                y: Math.random()*canvas.height,
+                r: Math.random()*3+1,
+                dx: Math.random()-0.5,
+                dy: Math.random()-0.5
+            });
+        }
+
+        function animate(){
+            ctx.clearRect(0,0,canvas.width,canvas.height);
+            particles.forEach(p=>{
+                p.x += p.dx;
+                p.y += p.dy;
+
+                ctx.beginPath();
+                ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+                ctx.fillStyle = "rgba(255,255,255,0.6)";
+                ctx.fill();
+
+                if(p.x<0||p.x>canvas.width) p.dx*=-1;
+                if(p.y<0||p.y>canvas.height) p.dy*=-1;
+            });
+            requestAnimationFrame(animate);
+        }
+        animate();
+        </script>
+
+    </body>
+</html>
